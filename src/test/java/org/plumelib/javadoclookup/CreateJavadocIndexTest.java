@@ -343,6 +343,7 @@ final class CreateJavadocIndexTest {
    * @throws AssertionError if the file exists but lists no argument, which is most likely a typo
    *     rather than a request to run the program with no command-line arguments
    */
+  @SuppressWarnings("MixedMutabilityReturnType") // no caller modifies the result
   private static List<String> readArgs(Path argsFile, Path caseDir) throws IOException {
     if (!Files.exists(argsFile)) {
       return List.of();
